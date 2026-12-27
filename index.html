@@ -13957,4 +13957,28 @@ addEventListener('keydown',e=>{if(e.key.toLowerCase()==='n'&&!root&&state.sheet?
 window.abrirNotebook=abrir;
 })();
 </script>
+<script>
+// v240: os botões da direita saem da tela; no celular do personagem fica a informação (nada leva o jogador a outro lugar).
+(() => {
+  const FORA = /Dominar território|Andando|Correndo|Escalar|Bueiro|Trabalhos|Campanhas|Praça/;
+  const guarda = document.createElement('div'); guarda.id = 'guardados'; guarda.style.display = 'none'; document.body.append(guarda);
+  const recolher = () => { for (const b of document.querySelectorAll('#parkour button')) if (FORA.test(b.textContent)) guarda.append(b); };
+  setInterval(recolher, 150);
+  PHONE_APPS.push(['📋', 'Na rua', 'narua']);
+  const antes = openPhoneApp;
+  openPhoneApp = app => {
+    if (app !== 'narua') return antes(app);
+    const box = document.getElementById('phone-content'); box.replaceChildren();
+    const add = (tag, texto) => { const e = document.createElement(tag); e.textContent = texto; box.append(e); return e; };
+    const t = state.trab || {}, c = state.camp || {};
+    add('h4', '🐀 Trabalhos'); add('p', `Feitos: ${t.feitos || 0}. ${t.ativo ? 'Em andamento, alvo: ' + t.ativo.alvo + '. Siga o marcador no mapa.' : 'Nenhum em andamento.'}`);
+    for (const d of t.dossies || []) add('p', d);
+    add('h4', '📜 Campanhas'); add('p', `Concluídas: ${c.feitas?.length || 0}. ${c.ativa ? 'Há uma em andamento: siga o marcador 📜.' : 'Nenhuma em andamento.'}`);
+    add('h4', '⚑ Territórios'); add('p', `Dominados por você: ${Object.values(state.territoryControl || {}).filter(x => x?.captured).length}.`);
+    add('h4', '🕳 Bueiros'); add('p', 'Para descer no esgoto, vá até um bueiro desenhado na rua e toque nele.');
+    add('h4', '🚶 Movimento');
+    for (const b of guarda.querySelectorAll('button')) if (/Andando|Correndo|Escalar/.test(b.textContent) && !b.hidden) add('button', b.textContent).onclick = () => { document.getElementById('phone').hidden = true; b.click(); };
+  };
+})();
+</script>
 </body></html>
