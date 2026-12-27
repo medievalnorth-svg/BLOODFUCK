@@ -127,7 +127,8 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 #menu-home .menu-capa{order:-2;max-width:100%}
 #menu-home .menu-actions button{width:100%}
 @media(orientation:landscape) and (max-height:560px){#menu-home{width:100%;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;padding:30px}#menu-home .menu-capa{max-height:calc(100vh - 60px)}#menu-home>div:first-of-type{display:none}#menu-home .menu-actions{gap:6px}#menu-home .menu-actions button{padding-top:8px;padding-bottom:8px;margin:0}#menu-home .menu-foot{display:none}}
-</style><style>#satellite-toggle,#vector-toggle,#camera-toggle{display:none!important}</style><style>.nv-eu{position:absolute;left:50%;top:50%;width:104px;height:104px;transform:translate(-50%,-50%);background:0 0/800% 100%;image-rendering:pixelated;pointer-events:none}.player-marker:not([data-v]) .v-pe{visibility:hidden}.player-marker[data-v] .nv-eu{display:none}</style></head>
+</style><style>#satellite-toggle,#vector-toggle,#camera-toggle{display:none!important}</style><style>.nv-eu{position:absolute;left:50%;top:50%;width:104px;height:104px;transform:translate(-50%,-50%);background:0 0/800% 100%;image-rendering:pixelated;pointer-events:none}.player-marker:not([data-v]) .v-pe{visibility:hidden}.player-marker[data-v] .nv-eu{display:none}</style><style>#nearby{display:none!important}</style>
+</head>
 <body>
 <div id="map"></div>
 <div id="main-menu">
@@ -4932,10 +4933,10 @@ setInterval(() => {
       }
     }
     const perto = distM(posJogador(), agenciaPos) <= 18;
-    if (perto && !dentro && !options.paused) caixa();
+    /* v241: banco só abre ao tocar */
     dentro = perto;
     const aqui = Object.keys(LOCAIS).find(k => distM(posJogador(), [agenciaPos[0] + LOCAIS[k][2], agenciaPos[1] + LOCAIS[k][3]]) <= 18) || null;
-    if (aqui && aqui !== chegou && !options.paused && !document.getElementById('atm')) LOCAIS[aqui][4]();
+    /* v241: só abre ao tocar */
     chegou = aqui;
   } catch { /* mapa carregando */ }
 }, 500);
