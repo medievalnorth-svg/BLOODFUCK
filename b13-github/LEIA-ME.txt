@@ -1,0 +1,9 @@
+B13 no GitHub Pages
+1. Crie um repositório público em github.com.
+2. Add file > Upload files: envie todos os arquivos desta pasta (soltos, sem a pasta) e confirme.
+3. Settings > Pages > Deploy from a branch > main / (root) > Save.
+4. Abra https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/
+
+Instalar: Android (Chrome): menu > Instalar app. iPhone (Safari): Compartilhar > Adicionar à Tela de Início. PC (Chrome/Edge): ícone de instalar na barra de endereço.
+
+Online: um jogador cria a sala e passa o código de 4 letras; até 3 entram. A tela do anfitrião precisa ficar aberta.
